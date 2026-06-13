@@ -104,9 +104,6 @@ def medicines():
 
 
 # Patients
-import sqlite3
-from flask import render_template, request
-
 @app.route('/patients', methods=['GET', 'POST'])
 def patients():
 
@@ -180,8 +177,6 @@ def delete_patient(id):
     return redirect('/view_patients')
 
 # Appointments
-import sqlite3
-
 @app.route('/appointments', methods=['GET', 'POST'])
 def appointments():
 
@@ -377,5 +372,8 @@ def patient_login():
 
     return render_template('patient_login.html')
     
+import os
+
 if __name__ == '__main__':
-   app.run(host="0.0.0.0", port=5000, debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
