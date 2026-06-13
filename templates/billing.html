@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Billing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+   <h2>Lifecare Hospital</h2>
+
+    <a href="/dashboard">Dashboard</a>
+    <a href="/patients">Patients</a>
+    <a href="/doctors">Doctors</a>
+    <a href="/appointments">Appointments</a>
+    <a href="/medicines">Medicines</a>
+    <a href="/billing">Billing</a>
+</div>
+
+<div class="main">
+
+<h1>Patient Billing System</h1>
+
+<form method="POST">
+
+<h3>Select Patient</h3>
+
+<select name="patient" required>
+
+{% for patient in patients %}
+<option>{{ patient[0] }}</option>
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<h3>Select Doctor</h3>
+
+<select name="doctor" required>
+
+<option>Dr. Sharma</option>
+<option>Dr. Mehta</option>
+<option>Dr. Gupta</option>
+<option>Dr. Reddy</option>
+<option>Dr. Singh</option>
+<option>Dr. Patel</option>
+<option>Dr. Khan</option>
+<option>Dr. Nair</option>
+<option>Dr. Joshi</option>
+<option>Dr. Das</option>
+
+</select>
+
+<br><br>
+
+<h3>Select Medicine</h3>
+
+<label>Select Medicines</label>
+<br><br>
+
+<select name="medicine" multiple size="8" required>
+    {% for medicine in medicines %}
+        <option value="{{ medicine }}">{{ medicine }}</option>
+    {% endfor %}
+</select>
+
+<br>
+<small>Hold Ctrl and click to select multiple medicines.</small>
+<br><br>
+
+<br><br>
+
+<button type="submit">
+Generate Bill
+</button>
+
+</form>
+
+<hr>
+
+<h2>Billing Records</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+<th>Patient</th>
+<th>Doctor</th>
+<th>Medicine</th>
+<th>Doctor Fee</th>
+<th>Medicine Fee</th>
+<th>Total Bill</th>
+</tr>
+
+{% for bill in bills %}
+
+<tr>
+<td>{{ bill.patient }}</td>
+<td>{{ bill.doctor }}</td>
+<td>{{ bill.medicine }}</td>
+<td>₹{{ bill.doctor_fee }}</td>
+<td>₹{{ bill.medicine_fee }}</td>
+<td><b>₹{{ bill.total }}</b></td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

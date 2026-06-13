@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointment Booking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>Lifecare Hospital</h2>
+
+    <a href="/dashboard">Dashboard</a>
+    <a href="/patients">Patients</a>
+    <a href="/doctors">Doctors</a>
+    <a href="/appointments">Appointments</a>
+    <a href="/medicines">Medicines</a>
+    <a href="/billing">Billing</a>
+</div>
+
+<div class="main">
+
+<h1>Book Appointment</h1>
+
+<form method="POST">
+
+    <input type="text"
+           name="patient"
+           placeholder="Patient Name"
+           required>
+
+    <br><br>
+
+    <input type="number"
+           name="age"
+           placeholder="Age"
+           required>
+
+    <br><br>
+
+    <select name="gender" required>
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+    </select>
+
+    <br><br>
+
+    <input type="text"
+           name="phone"
+           placeholder="Phone Number"
+           required>
+
+    <br><br>
+
+    <select name="doctor">
+        <option>Dr. Sharma</option>
+        <option>Dr. Mehta</option>
+        <option>Dr. Gupta</option>
+        <option>Dr. Reddy</option>
+        <option>Dr. Singh</option>
+        <option>Dr. Patel</option>
+        <option>Dr. Khan</option>
+        <option>Dr. Nair</option>
+        <option>Dr. Joshi</option>
+        <option>Dr. Das</option>
+    </select>
+
+    <br><br>
+
+    <input type="date" name="date" required>
+
+    <br><br>
+
+    <input type="time" name="time" required>
+
+    <br><br>
+
+    <button type="submit">
+        Book Appointment
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Appointments</h2>
+
+<table class="table">
+
+<tr>
+    <th>Patient</th>
+    <th>Doctor</th>
+    <th>Date</th>
+    <th>Time</th>
+</tr>
+
+{% for appointment in appointments %}
+
+<tr>
+    <td>{{ appointment.patient }}</td>
+    <td>{{ appointment.doctor }}</td>
+    <td>{{ appointment.date }}</td>
+    <td>{{ appointment.time }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

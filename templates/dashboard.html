@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Lifecare Hospital</h2>
+
+    <a href="/dashboard">Dashboard</a>
+    <a href="/patients">Patient Registration</a>
+    <a href="/view_patients">View Patients</a>
+    <a href="/doctors">Doctors</a>
+    <a href="/appointments">Appointments</a>
+    <a href="/medicines">Medicines</a>
+    <a href="/billing">Billing</a>
+</div>
+
+<div class="main">
+
+    <h1>LifeCare Hospital Dashboard</h1>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h2>Patients</h2>
+            <p>Manage Patient Records</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>Doctors</h2>
+            <p>View Doctor Information</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>Appointments</h2>
+            <p>Book Appointments</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>Billing</h2>
+            <p>Generate Bills</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

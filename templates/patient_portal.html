@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Portal</title>
+</head>
+<body>
+
+<h1>Welcome {{ patient_name }}</h1>
+
+<h2>Patient Details</h2>
+
+<table border="1" cellpadding="10">
+<tr>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Gender</th>
+    <th>Phone</th>
+    <th>Disease</th>
+</tr>
+
+<tr>
+    <td>{{ patient[1] }}</td>
+    <td>{{ patient[2] }}</td>
+    <td>{{ patient[3] }}</td>
+    <td>{{ patient[4] }}</td>
+    <td>{{ patient[5] }}</td>
+</tr>
+
+</table>
+
+<br>
+
+<h2>Appointments</h2>
+
+<table border="1" cellpadding="10">
+<tr>
+    <th>Doctor</th>
+    <th>Date</th>
+    <th>Time</th>
+</tr>
+
+{% for appointment in appointments %}
+<tr>
+    <td>{{ appointment.doctor }}</td>
+    <td>{{ appointment.date }}</td>
+    <td>{{ appointment.time }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+
+{% if not is_new_patient %}
+
+<h2>Billing Records</h2>
+
+<table border="1" cellpadding="10">
+<tr>
+    <th>Medicine</th>
+    <th>Total Bill</th>
+</tr>
+{% for bill in bills %}
+<tr>
+    <td>{{ bill.medicine }}</td>
+    <td>₹{{ bill.total }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br><br>
+
+<a href="/download_bill/{{ patient_name }}">
+    <button type="button">
+        📄 Download Bill as PDF
+    </button>
+</a>
+
+{% endif %}
+
+<br><br>
+
+<a href="/patient-login">
+    <button type="button">
+        Logout
+    </button>
+</a>
+
+</body>
+</html>

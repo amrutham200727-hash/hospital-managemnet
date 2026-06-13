@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+   <h2>Lifecare Hospital</h2>
+
+
+    <a href="/dashboard">Dashboard</a>
+    <a href="/patients">Patients</a>
+    <a href="/doctors">Doctors</a>
+    <a href="/appointments">Appointments</a>
+    <a href="/medicines">Medicines</a>
+    <a href="/billing">Billing</a>
+</div>
+
+<div class="main">
+
+<h1>Patient Registration</h1>
+
+<form method="POST">
+
+<input type="text" name="name" placeholder="Patient Name" required>
+<br><br>
+
+<input type="number" name="age" placeholder="Age" required>
+<br><br>
+
+<select name="gender">
+    <option>Male</option>
+    <option>Female</option>
+</select>
+<br><br>
+
+<input type="text" name="phone" placeholder="Phone Number" required>
+<br><br>
+
+<input type="text" name="disease" placeholder="Disease / Symptoms" required>
+<br><br>
+
+<button type="submit">Register Patient</button>
+
+</form>
+
+<hr>
+
+<h2>Registered Patients</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Gender</th>
+    <th>Phone</th>
+    <th>Disease</th>
+</tr>
+
+{% for patient in patients %}
+
+<tr>
+    <td>{{ patient[1] }}</td>
+    <td>{{ patient[2] }}</td>
+    <td>{{ patient[3] }}</td>
+    <td>{{ patient[4] }}</td>
+    <td>{{ patient[5] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

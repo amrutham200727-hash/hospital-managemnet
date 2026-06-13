@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Patients</title>
+</head>
+
+<body>
+
+<h1>All Patients</h1>
+
+<form method="GET" action="/view_patients">
+
+    <input type="text"
+           name="search"
+           placeholder="Search Patient by Name">
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Gender</th>
+    <th>Phone</th>
+    <th>Disease</th>
+    <th>Action</th>
+</tr>
+
+{% for patient in patients %}
+
+<tr>
+    <td>{{ patient[0] }}</td>
+    <td>{{ patient[1] }}</td>
+    <td>{{ patient[2] }}</td>
+    <td>{{ patient[3] }}</td>
+    <td>{{ patient[4] }}</td>
+    <td>{{ patient[5] }}</td>
+
+    <td>
+        <a href="/delete_patient/{{ patient[0] }}">
+            <button type="button">
+                Delete
+            </button>
+        </a>
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/dashboard">
+    <button>
+        Back to Dashboard
+    </button>
+</a>
+
+</body>
+</html>
