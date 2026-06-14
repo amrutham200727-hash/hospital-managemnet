@@ -1,53 +1,89 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Lifecare Hospital</title>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-       <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Dashboard - LifeCare Hospital</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
-<div class="sidebar">
-    <h2>Lifecare Hospital</h2>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="/dashboard" class="logo">Life<span>Care</span></a>
+        <ul class="nav-links">
+            <li><a href="/dashboard" class="active">🏠 Home</a></li>
+            <li><a href="/patients">👤 Register</a></li>
+            <li><a href="/view_patients">📋 Patients</a></li>
+            <li><a href="/doctors">🩺 Doctors</a></li>
+            <li><a href="/appointments">📅 Appointments</a></li>
+            <li><a href="/billing">💳 Billing</a></li>
+            <li><a href="/medicines">💊 Medicines</a></li>
+            <li><a href="/patient-login">🔑 Patient Login</a></li>
+        </ul>
+    </nav>
 
-    <a href="/dashboard">Dashboard</a>
-    <a href="/patients">Patient Registration</a>
-    <a href="/view_patients">View Patients</a>
-    <a href="/doctors">Doctors</a>
-    <a href="/appointments">Appointments</a>
-    <a href="/medicines">Medicines</a>
-    <a href="/billing">Billing</a>
-</div>
-
-<div class="main">
-
-    <h1>LifeCare Hospital Dashboard</h1>
-
-    <div class="stats">
-
-        <div class="stat-card">
-            <h2>Patients</h2>
-            <p>Manage Patient Records</p>
-        </div>
-
-        <div class="stat-card">
-            <h2>Doctors</h2>
-            <p>View Doctor Information</p>
-        </div>
-
-        <div class="stat-card">
-            <h2>Appointments</h2>
-            <p>Book Appointments</p>
-        </div>
-
-        <div class="stat-card">
-            <h2>Billing</h2>
-            <p>Generate Bills</p>
-        </div>
-
+    <!-- HERO SECTION WITH QUOTE -->
+    <div class="hero-section">
+        <h1>🏥 LifeCare Hospital</h1>
+        <p class="quote">"We <span>Care</span> Your Health"</p>
+        <p class="tagline">Advanced Care. Trusted Doctors. Better Tomorrow.</p>
     </div>
 
-</div>
+    <!-- DASHBOARD CARDS -->
+    <div class="container">
+        <h2 class="section-title">Management Dashboard</h2>
+        <div class="dashboard-grid">
+
+            <a href="/patients" class="dashboard-card">
+                <span class="card-icon">📝</span>
+                <h3>Patient Registration</h3>
+                <p>Register new patients into the system</p>
+            </a>
+
+            <a href="/view_patients" class="dashboard-card">
+                <span class="card-icon">👥</span>
+                <h3>View Patients</h3>
+                <p>Search and manage patient records</p>
+            </a>
+
+            <a href="/doctors" class="dashboard-card">
+                <span class="card-icon">🩺</span>
+                <h3>Doctors</h3>
+                <p>View available doctors and specialties</p>
+            </a>
+
+            <a href="/appointments" class="dashboard-card">
+                <span class="card-icon">📅</span>
+                <h3>Appointments</h3>
+                <p>Schedule and manage appointments</p>
+            </a>
+
+            <a href="/billing" class="dashboard-card">
+                <span class="card-icon">💳</span>
+                <h3>Billing</h3>
+                <p>Generate bills and download receipts</p>
+            </a>
+
+            <a href="/medicines" class="dashboard-card">
+                <span class="card-icon">💊</span>
+                <h3>Medicines</h3>
+                <p>View available medicines and prices</p>
+            </a>
+
+            <a href="/patient-login" class="dashboard-card">
+                <span class="card-icon">🔑</span>
+                <h3>Patient Portal</h3>
+                <p>Patient login to view their records</p>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>© 2026 <span>LifeCare Hospital</span> | All Rights Reserved</p>
+    </div>
 
 </body>
 </html>
