@@ -2,8 +2,17 @@ from flask import Flask, render_template, request, redirect, send_file
 import sqlite3
 from reportlab.pdfgen import canvas
 import io
+import traceback
 
 app = Flask(__name__)
+import traceback
+
+@app.errorhandler(Exception)
+def handle_error(e):
+    print("\n🔥 FULL ERROR TRACEBACK:")
+    print(traceback.format_exc())
+    return str(e), 500
+    
 ADMIN_USERNAME = "Lifecare"
 ADMIN_PASSWORD = "since2026"
 
@@ -29,29 +38,7 @@ medicine_prices = {
 
     "Calcium Tablet": 150,
     "Vitamin D3": 180,
-    "Diclofenac": 70,
-
-    "Crocin Syrup": 45,
-    "Zinc Syrup": 60,
-    "ORS Powder": 25,
-
-    "Clindamycin Gel": 130,
-    "Hydrocortisone Cream": 95,
-    "Ketoconazole Cream": 110,
-
-    "Nasal Spray": 120,
-    "Ear Drops": 90,
-    "Throat Lozenges": 30,
-
-    "Iron Tablet": 80,
-    "Folic Acid": 60,
-    "Calcium Supplement": 140,
-
-    "Eye Drops": 100,
-    "Artificial Tears": 150,
-
-    "Escitalopram": 250,
-    "Sertraline": 280
+    "Diclofenac": 70
 }
 
 # Doctor Fees
@@ -71,9 +58,7 @@ doctor_fees = {
 # Login Page
 @app.route('/', methods=['GET', 'POST'])
 def login():
-
     if request.method == 'POST':
-
         username = request.form['username']
         password = request.form['password']
 
@@ -84,6 +69,11 @@ def login():
 
     return render_template('login.html')
 
+
+# Testing route (CORRECT POSITION)
+@app.route("/test")
+def test():
+    return "Flask is running"
 
 # Dashboard
 @app.route('/dashboard')
@@ -97,13 +87,16 @@ def doctors():
     return render_template('doctors.html')
 
 
-# Medicines
+#Medicines 
 @app.route('/medicines')
 def medicines():
-    return render_template('medicines.html')
+    try:
+        return render_template('medicines.html')
+    except Exception as e:
+        print("ERROR in medicines:", e)
+        return str(e)
 
-
-# Patients
+#patients
 @app.route('/patients', methods=['GET', 'POST'])
 def patients():
 
@@ -328,52 +321,48 @@ def download_bill(patient_name):
 #patientlogin
 @app.route('/patient-login', methods=['GET', 'POST'])
 def patient_login():
+    try:
+        if request.method == 'POST':
 
-    if request.method == 'POST':
+            name = request.form.get('name')
+            phone = request.form.get('phone')
 
-        name = request.form.get('name')
-        phone = request.form.get('phone')
+            conn = sqlite3.connect("hospital.db")
+            cursor = conn.cursor()
 
-        conn = sqlite3.connect("hospital.db")
-        cursor = conn.cursor()
+            cursor.execute(
+                "SELECT * FROM patients WHERE name=? AND phone=?",
+                (name, phone)
+            )
 
-        cursor.execute(
-            "SELECT * FROM patients WHERE name=? AND phone=?",
-            (name, phone)
-        )
+            patient = cursor.fetchone()
+            conn.close()
 
-        patient = cursor.fetchone()
+            if not patient:
+                return redirect('/appointments')
 
-        conn.close()
+            patient_appointments = [
+                a for a in appointments_list if a['patient'] == patient[1]
+            ]
 
-        # If patient not found, send to appointment page
-        if not patient:
-            return redirect('/appointments')
+            patient_bills = [
+                b for b in billing_list if b['patient'] == patient[1]
+            ]
 
-        patient_appointments = []
+            return render_template(
+                'patient_portal.html',
+                patient_name=patient[1],
+                patient=patient,
+                appointments=patient_appointments,
+                bills=patient_bills
+            )
 
-        for appointment in appointments_list:
-            if appointment['patient'] == patient[1]:
-                patient_appointments.append(appointment)
+        return render_template('patient_login.html')
 
-        patient_bills = []
-
-        for bill in billing_list:
-            if bill['patient'] == patient[1]:
-                patient_bills.append(bill)
-
-        return render_template(
-            'patient_portal.html',
-            patient_name=patient[1],
-            patient=patient,
-            appointments=patient_appointments,
-            bills=patient_bills
-        )
-
-    return render_template('patient_login.html')
+    except Exception as e:
+        print("ERROR in patient_login:", e)
+        return str(e)
     
 import os
-
-if __name__ == '__main__':
-    port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port)
+if __name__ == "__main__":
+    app.run(debug=True, host="0.0.0.0", port=5000)
